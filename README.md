@@ -22,9 +22,39 @@ Stage 1 of 8 — project setup complete.
 procurement-service/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml              # CI pipeline
-├── apps/                       # Business applications         
-│   ├── users/                  # User authentication and registration
+│       └── ci.yml                  # CI pipeline
+├── apps/                           # Business applications 
+│   ├── orders/                     # Orders and order items
+│   │   ├── migrations/           
+│   │   │   ├── 0001_initial.py
+│   │   │   ├── 0002_initial.py
+│   │   │   └── __init__.py 
+│   │   ├── tests/
+│   │   │   ├── __init__.py
+│   │   │   └── test_models.py           
+│   │   ├── __init__.py        
+│   │   ├── admin.py        
+│   │   ├── apps.py         
+│   │   ├── models.py
+│   │   ├── serializers.py       
+│   │   ├── urls.py     
+│   │   └── views.py
+│   ├── products/                   # Products catalog
+│   │   ├── migrations/           
+│   │   │   ├── 0001_initial.py
+│   │   │   ├── 0002_initial.py
+│   │   │   └── __init__.py 
+│   │   ├── tests/
+│   │   │   ├── __init__.py
+│   │   │   └── test_models.py           
+│   │   ├── __init__.py        
+│   │   ├── admin.py        
+│   │   ├── apps.py         
+│   │   ├── models.py
+│   │   ├── serializers.py       
+│   │   ├── urls.py     
+│   │   └── views.py         
+│   ├── suppliers/                  # Suppliers (reserved for stage 4)
 │   │   ├── migrations/           
 │   │   │   └── __init__.py  
 │   │   ├── tests/
@@ -33,20 +63,36 @@ procurement-service/
 │   │   ├── __init__.py        
 │   │   ├── admin.py        
 │   │   ├── apps.py         
-│   │   ├── models.py           
-│   │   └── views.py         
+│   │   ├── models.py
+│   │   ├── serializers.py       
+│   │   ├── urls.py     
+│   │   └── views.py        
+│   ├── users/                      # User authentication and registration
+│   │   ├── migrations/           
+│   │   │   ├── 0001_initial.py
+│   │   │   └── __init__.py 
+│   │   ├── tests/
+│   │   │   ├── __init__.py
+│   │   │   └── test_models.py           
+│   │   ├── __init__.py        
+│   │   ├── admin.py        
+│   │   ├── apps.py         
+│   │   ├── models.py
+│   │   ├── serializers.py       
+│   │   ├── urls.py     
+│   │   └── views.py                  
 │   └── __init__.py   
-├── config/                     # Project configuration 
+├── config/                         # Project configuration 
 │   └── settings/
 │       ├── __init__.py   
-│       ├── base.py             # Shared settings
-│       ├── development.py      # Local development (DEBUG=True)
-│       └── production.py       # Production (DEBUG=False)
+│       ├── base.py                 # Shared settings
+│       ├── development.py          # Local development (DEBUG=True)
+│       └── production.py           # Production (DEBUG=False)
 │   ├── __init__.py        
 │   ├── asgi.py         
 │   ├── urls.py             
 │   └── wsgi.py          
-├── .env.example                # Environment variables template
+├── .env.example                    # Environment variables template
 ├── .gitignore
 ├── manage.py
 ├── README.md
@@ -109,7 +155,7 @@ python manage.py test
 ## Development Stages
 
 - [x] Stage 1 — Project setup
-- [ ] Stage 2 — Data models
+- [x] Stage 2 — Data models
 - [ ] Stage 3 — Product import
 - [ ] Stage 4 — API views (basic)
 - [ ] Stage 5 — Complete backend
